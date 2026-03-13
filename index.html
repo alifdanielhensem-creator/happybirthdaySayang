@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Shafiera Elyana</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Matrix Background */
+        canvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* Countdown Text */
+        #overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            text-align: center;
+            color: #ff69b4;
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff69b4;
+        }
+
+        /* Main Clickable Box */
+        #final-card {
+            display: none;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 0 30px #ff69b4;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid #ffb6c1;
+        }
+
+        .card-box:hover {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .heart-icon {
+            font-size: 60px;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.25); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        /* Popup Greeting Card */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelope {
+            background: #fff0f5;
+            padding: 40px;
+            border-radius: 30px;
+            width: 80%;
+            max-width: 450px;
+            border: 6px double #ff69b4;
+            text-align: center;
+            position: relative;
+            animation: popUp 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 0 50px rgba(255, 105, 180, 0.5);
+        }
+
+        @keyframes popUp {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .envelope h2 { color: #d02090; margin-bottom: 5px; font-size: 1.8rem; }
+        .envelope h3 { color: #ff1493; margin-top: 0; font-size: 2.2rem; text-shadow: 1px 1px 2px #ffb6c1; }
+        .envelope p { color: #444; line-height: 1.8; font-size: 1.1rem; font-style: italic; }
+        
+        .love-footer {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #ff1493;
+            font-size: 1.2rem;
+            display: block;
+        }
+
+        /* Floating Animation Elements */
+        .floating-heart {
+            position: fixed;
+            color: #ff69b4;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 15;
+            animation: flyUp 3s linear forwards;
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            border: none;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+            transition: 0.3s;
+        }
+
+        button:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(255, 20, 147, 0.6); }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrixCanvas"></canvas>
+    <div id="overlay"></div>
+
+    <div id="final-card">
+        <div class="card-box" onclick="celebrate()">
+            <div class="heart-icon">🎁</div>
+            <h3 style="color: #ff1493; margin: 10px 0;">Klik Untuk Kejutan</h3>
+            <p style="color: #666; font-weight: bold;">Khas untuk Shafiera Elyana ❤️</p>
+        </div>
+    </div>
+
+    <div id="greeting-modal" class="modal">
+        <div class="envelope">
+            <h2>Happy Birthday,</h2>
+            <h3>Shafiera Elyana</h3>
+            <div style="font-size: 30px; margin: 10px 0;">🎂✨🌸</div>
+            <p>
+                Selamat hari lahir yang ke-22 buat bidadari abang. 
+
+                Terima kasih sebab hadir dalam hidup abang dan buat abang bahagia setiap hari. 
+
+                Abang doakan sayang sentiasa cantik, sihat, dan sentiasa dalam lindungan-Nya. 
+
+                Semoga impian kita bersama tercapai suatu hari nanti.
+
+                Semoga sayang abang dipanjangkan umur dan sentiasa dimurahkan rezeki selalu.
+
+                Serta dipermudahkan segala urusan sayang.
+
+                
+
+                Abang Sayangkan Yayang !! ❤️
+            </p>
+            <span class="love-footer">I Love You Forever! ❤️</span>
+            <button onclick="closeCard()">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Matrix Background ---
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const letters = "SHAFIERAELYANA❤✨🌸";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#ff69b4"; 
+            ctx.font = fontSize + "px arial";
+
+            drops.forEach((y, i) => {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, y * fontSize);
+                if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            });
+        }
+
+        // --- 2. Countdown Sequence ---
+        const words = ["READY?", "3", "2", "1", "HAPPY", "BIRTHDAY", "SHAFIERA", "ELYANA"];
+        let wordIndex = 0;
+        const overlay = document.getElementById('overlay');
+
+        function showWords() {
+            if (wordIndex < words.length) {
+                overlay.style.opacity = 0;
+                setTimeout(() => {
+                    overlay.innerText = words[wordIndex];
+                    overlay.style.opacity = 1;
+                    overlay.style.transition = "opacity 0.3s";
+                    wordIndex++;
+                }, 200);
+                setTimeout(showWords, 1100);
+            } else {
+                overlay.style.display = 'none';
+                document.getElementById('final-card').style.display = 'flex';
+            }
+        }
+
+        // --- 3. Animation Effects (Hearts & Confetti) ---
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = ['❤️', '💖', '🌸', '✨', '🎀'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        function celebrate() {
+            document.getElementById('greeting-modal').style.display = 'flex';
+            // Start heart rain
+            const interval = setInterval(createHeart, 150);
+            // Stop heart rain after 5 seconds to save memory
+            setTimeout(() => clearInterval(interval), 6000);
+        }
+
+        function closeCard() {
+            document.getElementById('greeting-modal').style.display = 'none';
+        }
+
+        setInterval(drawMatrix, 50);
+        window.onload = showWords;
+    </script>
+</body>
+</html>
